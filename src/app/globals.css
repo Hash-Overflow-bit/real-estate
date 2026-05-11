@@ -1,26 +1,323 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ═══════════════════════════════════════════════════════════════
+   MAISON NOIR — Ultra-Premium Villa Design System
+   ═══════════════════════════════════════════════════════════════ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #050505;
+  --color-foreground: #f5f0eb;
+  --color-gold: #c8a55c;
+  --color-gold-light: #dfc992;
+  --color-gold-dark: #9a7b3a;
+  --color-charcoal: #0a0a0c;
+  --color-charcoal-light: #141416;
+  --color-warm-white: #f5f0eb;
+  --color-muted: #6b6b6b;
+  --color-muted-light: #999999;
+  --color-blue-night: #1a2332;
+  --color-bronze: #b08d57;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base Reset ─── */
+:root {
+  --background: #050505;
+  --foreground: #f5f0eb;
+  scroll-behavior: smooth;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background: #050505;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #050505;
+  color: #f5f0eb;
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(200, 165, 92, 0.3);
+  color: #f5f0eb;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 165, 92, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 165, 92, 0.5);
+}
+
+/* ─── Custom Animations ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(200, 165, 92, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(200, 165, 92, 0.2); }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+@keyframes line-expand {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ─── Glass Morphism ─── */
+.glass {
+  background: rgba(10, 10, 12, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(200, 165, 92, 0.08);
+}
+
+.glass-strong {
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(200, 165, 92, 0.1);
+}
+
+/* ─── Typography ─── */
+.text-editorial {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.text-editorial-sub {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 300;
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(200, 165, 92, 0.6) 0%,
+    rgba(245, 240, 235, 1) 45%,
+    rgba(245, 240, 235, 1) 55%,
+    rgba(200, 165, 92, 0.6) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Cinematic Image ─── */
+.cinematic-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.cinematic-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.3) 0%,
+    transparent 30%,
+    transparent 60%,
+    rgba(5, 5, 5, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Film Grain Overlay ─── */
+.film-grain::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ─── Luxury Divider ─── */
+.luxury-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 165, 92, 0.3) 20%,
+    rgba(200, 165, 92, 0.5) 50%,
+    rgba(200, 165, 92, 0.3) 80%,
+    transparent 100%
+  );
+}
+
+/* ─── Section Transitions ─── */
+.section-fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── CTA Button ─── */
+.cta-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 165, 92, 0.15),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.cta-button:hover::before {
+  left: 100%;
+}
+
+.cta-button:hover {
+  box-shadow: 0 0 30px rgba(200, 165, 92, 0.2),
+              0 0 60px rgba(200, 165, 92, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ─── Parallax Image ─── */
+.parallax-container {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ─── Ambient Glow ─── */
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* ─── Stats Grid ─── */
+.stat-card {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 20, 22, 0.8) 0%,
+    rgba(10, 10, 12, 0.6) 100%
+  );
+  border: 1px solid rgba(200, 165, 92, 0.08);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-card:hover {
+  border-color: rgba(200, 165, 92, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Nav Link Hover ─── */
+.nav-link {
+  position: relative;
+  color: rgba(245, 240, 235, 0.6);
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #c8a55c, #dfc992);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #f5f0eb;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .text-editorial {
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
 }
